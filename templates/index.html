@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillBridge AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#notes">Study Notes</a>
+        <a href="#resources">Learning Resources</a>
+        <a href="#learning-goals">Learning Goals</a>
+        <a href="#learning-assistant">AI Assistant</a>
+        <a href="#practice-mode">Practice Mode</a>
+        <a href="#career-assistant">Career Assistant</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home">
+        <h1>Welcome to SkillBridge AI — Learn, Build, Grow</h1>
+
+        <p>
+            Set your goals, develop your skills, and prepare for your future.
+        </p>
+        <button
+    type="button"
+    onclick="document.getElementById('learning-goals').scrollIntoView({ behavior: 'smooth' })"
+>
+    Continue Learning →
+</button>
+    </header>
+
+    <main>
+
+
+<!-- Dashboard Statistics -->
+<section id="dashboard-stats">
+    <h2>Your Learning Dashboard</h2>
+    <p>Track your learning journey at a glance.</p>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <h3>Total Learning Goals</h3>
+            <p id="totalGoals">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completed Goals</h3>
+            <p id="completedGoals">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Study Notes</h3>
+            <p id="totalNotes">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Saved Resources</h3>
+            <p id="totalResources">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Task Progress</h3>
+            <p id="dashboardProgress">0%</p>
+        </div>
+    </div>
+</section>
+
+        <!-- Features and Main Learning Goal -->
+        <section id="features">
+            <h2>What You Can Do</h2>
+
+            <p>
+                Plan your learning, track your progress, and build new skills.
+            </p>
+
+            <ul>
+                <li>Create learning goals</li>
+                <li>Track your daily progress</li>
+                <li>Save your study notes</li>
+                <li>Save useful learning resources</li>
+                <li>Learn with AI assistance</li>
+            </ul>
+
+            <h3>Set Your Learning Goal</h3>
+
+            <input
+                type="text"
+                id="goalInput"
+                placeholder="e.g. Learn Python in 30 days"
+                maxlength="100"
+            >
+
+            <div>
+                <button id="saveGoalButton" type="button">Save Goal</button>
+                <button id="deleteGoalButton" type="button">Delete Goal</button>
+            </div>
+
+            <p id="goalMessage"></p>
+
+            <button id="startButton" type="button">Start Learning</button>
+
+            <p id="welcomeMessage"></p>
+        </section>
+
+        <!-- About and Progress Tracker -->
+        <section id="about">
+            <h2>About SkillBridge AI</h2>
+
+            <p>
+                SkillBridge AI helps you set learning goals, build useful skills,
+                track your progress, and prepare for future opportunities.
+            </p>
+
+            <h3>Track Your Learning Progress</h3>
+
+            <label>
+                <input type="checkbox" class="progressTask">
+                Study for 30 minutes
+            </label>
+
+            <br>
+
+            <label>
+                <input type="checkbox" class="progressTask">
+                Practise what I learned
+            </label>
+
+            <br>
+
+            <label>
+                <input type="checkbox" class="progressTask">
+                Review my notes
+            </label>
+
+            <p id="progressMessage">Completed: 0 of 3 tasks</p>
+
+            <p id="progressPercentage">0% completed</p>
+
+            <div class="progressBar">
+                <div id="progressFill"></div>
+            </div>
+
+            <button id="resetProgressButton" type="button">
+                Reset Progress
+            </button>
+        </section>
+
+        <!-- Study Notes -->
+        <section id="notes">
+            <h2>My Study Notes</h2>
+
+            <p>Write down what you learned today.</p>
+
+            <textarea
+                id="notesInput"
+                placeholder="Write your study notes here..."
+                rows="6"
+                maxlength="1000"
+            ></textarea>
+
+            <p id="wordCount">Words: 0</p>
+            <p id="characterCount">Characters: 0</p>
+
+            <input
+                type="text"
+                id="noteTitle"
+                placeholder="Enter a note title, e.g. HTML Basics"
+                maxlength="100"
+            >
+
+            <br>
+
+            <button id="saveNotesButton" type="button">Save Notes</button>
+            <button id="updateNoteButton" type="button">Update Note</button>
+            <button id="newNoteButton" type="button">New Note</button>
+            <button id="clearNotesButton" type="button">Clear Notes</button>
+            <button id="downloadNotesButton" type="button">Download Notes</button>
+            <button id="copyNotesButton" type="button">Copy Notes</button>
+
+            <p id="notesMessage"></p>
+            <p id="lastSavedMessage"></p>
+
+            <h3>My Saved Notes</h3>
+
+            <input
+                type="text"
+                id="searchNotesInput"
+                placeholder="Search your saved notes..."
+            >
+
+            <ul id="savedNotesList"></ul>
+        </section>
+
+        <!-- Learning Resources -->
+        <section id="resources">
+            <h2>My Learning Resources</h2>
+
+            <p>Save useful websites, tutorials, and learning materials.</p>
+
+            <form id="resourceForm">
+                <input
+                    type="text"
+                    id="resourceTitle"
+                    placeholder="Resource title, e.g. HTML Tutorial"
+                    maxlength="100"
+                    required
+                >
+
+                <input
+                    type="url"
+                    id="resourceUrl"
+                    placeholder="https://example.com"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="resourceTopic"
+                    placeholder="Topic, e.g. HTML"
+                    maxlength="50"
+                >
+
+                <button type="submit">Save Resource</button>
+            </form>
+
+            <p id="resourceMessage"></p>
+
+            <h3>My Saved Resources</h3>
+
+            <ul id="savedResourcesList"></ul>
+        </section>
+
+    
+        <!-- Learning Assistant -->
+        <section id="learning-assistant">
+            <h2>SkillBridge AI Learning Assistant</h2>
+
+            <p>
+                Need help with your studies? Ask a question about Python,
+                HTML, CSS, JavaScript, Flask, databases, or study planning.
+            </p>
+
+            <div
+                id="assistantChat"
+                role="log"
+                aria-live="polite"
+                aria-label="Assistant conversation"
+            >
+                <div class="assistant-message">
+                    <strong>Learning Assistant:</strong>
+                    <p>
+                        Hello! I'm your learning assistant.
+                        What would you like to learn today?
+                    </p>
+                </div>
+            </div>
+
+            <form id="assistantForm">
+                <textarea
+                    id="assistantQuestion"
+                    placeholder="Ask a learning question..."
+                    rows="3"
+                    maxlength="1000"
+                    required
+                ></textarea>
+
+                <button id="askAssistantButton" type="submit">
+                    Ask Assistant
+                </button>
+            </form>
+
+            <p id="assistantMessage" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- Python Practice Mode -->
+<section id="practice-mode">
+    <h2>Python Practice Mode</h2>
+
+    <p>
+        Test your Python knowledge with beginner-friendly questions.
+        Choose an answer, submit it, and learn from the explanation.
+    </p>
+
+    <div id="practiceContainer">
+        <p id="practiceProgress" aria-live="polite">
+            Question 1 of 8
+        </p>
+
+        <div id="practiceDifficulty">
+    <h3>Choose Your Difficulty Level</h3>
+
+    <label for="difficultyLevel">Select a level:</label>
+
+    <select id="difficultyLevel">
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+    </select>
+
+    <button id="startPracticeButton" type="button">
+        Start Practice
+    </button>
+</div>
+
+        <div id="practiceQuestionArea">
+            <h3 id="practiceQuestion"></h3>
+
+            <form id="practiceForm">
+                <fieldset id="practiceOptions">
+                    <legend>Choose your answer:</legend>
+                </fieldset>
+
+                <button id="submitPracticeButton" type="submit">
+                    Submit Answer
+                </button>
+            </form>
+
+            <div id="practiceFeedback" aria-live="polite"></div>
+
+            <button id="nextPracticeButton" type="button" hidden>
+                Next Question
+            </button>
+        </div>
+
+        <div id="practiceResult" hidden>
+            <h3>Practice Completed!</h3>
+            <p id="practiceScore"></p>
+            <p id="practiceRemark"></p>
+
+            <button id="restartPracticeButton" type="button">
+                Try Again
+            </button>
+        </div>
+    </div>
+</section>
+
+
+<!-- Python Internship Assessment -->
+<section id="python-internship-assessment">
+    <h2>Python Internship Assessment</h2>
+
+    <p>
+        Test your Python programming and Data Engineering skills
+        with internship-level assessments.
+    </p>
+
+    <div id="assessmentSetup">
+        <h3>Choose Your Assessment</h3>
+
+        <label for="assessmentLevel">Assessment Level:</label>
+
+        <select id="assessmentLevel">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+            <option value="general">General Assessment</option>
+        </select>
+
+        <p>
+            Each assessment contains multiple-choice questions,
+            coding challenges, and written questions.
+        </p>
+
+        <button id="startAssessmentButton" type="button">
+            Start Assessment
+        </button>
+    </div>
+
+    <div id="assessmentWorkspace" hidden>
+        <div id="assessmentHeader">
+            <p id="assessmentProgress">Question 1 of 60</p>
+            <p id="assessmentType"></p>
+        </div>
+
+        <h3 id="assessmentQuestionTitle"></h3>
+        <p id="assessmentQuestion"></p>
+
+        <!-- Multiple-choice area -->
+        <div id="assessmentMcqArea" hidden>
+            <fieldset id="assessmentOptions">
+                <legend>Select your answer</legend>
+            </fieldset>
+        </div>
+
+        <!-- Coding area -->
+        <div id="assessmentCodingArea" hidden>
+            <label for="assessmentCodeEditor">Write your Python code:</label>
+
+            <textarea
+                id="assessmentCodeEditor"
+                rows="12"
+                placeholder="Write your Python solution here..."
+            ></textarea>
+
+            <button id="runAssessmentCodeButton" type="button">
+                Run Code
+            </button>
+
+            <pre id="assessmentCodeOutput"></pre>
+        </div>
+
+        <!-- Subjective area -->
+        <div id="assessmentSubjectiveArea" hidden>
+            <label for="assessmentWrittenAnswer">
+                Write your answer:
+            </label>
+
+            <textarea
+                id="assessmentWrittenAnswer"
+                rows="8"
+                placeholder="Type your explanation here..."
+            ></textarea>
+        </div>
+
+        <div id="assessmentNavigation">
+            <button id="previousAssessmentButton" type="button">
+                Previous
+            </button>
+
+            <button id="nextAssessmentButton" type="button">
+                Next
+            </button>
+
+            <button id="submitAssessmentButton" type="button" hidden>
+                Submit Assessment
+            </button>
+        </div>
+    </div>
+
+    <div id="assessmentResults" hidden>
+        <h3>Assessment Completed</h3>
+        <p id="assessmentFinalScore"></p>
+        <p id="assessmentFinalRemark"></p>
+
+        <button id="restartAssessmentButton" type="button">
+            Take Another Assessment
+        </button>
+    </div>
+</section>
+
+
+
+        
+<!-- Career Assistant -->
+<section id="career-assistant">
+    <h2>SkillBridge AI Career Assistant</h2>
+
+    <p>
+        Get help preparing your CV, writing cover letters,
+        practising interview questions, and applying for jobs.
+    </p>
+
+    <form id="careerAssistantForm">
+        <label for="careerTask">
+            What would you like help with?
+        </label>
+
+        <select id="careerTask" required>
+            <option value="">Choose a career service</option>
+            <option value="cv">CV / Resume Builder</option>
+            <option value="cover_letter">Cover Letter</option>
+            <option value="interview">Interview Practice</option>
+            <option value="application_email">Job Application Email</option>
+            <option value="skills">Skills and Experience Guidance</option>
+        </select>
+
+        <label for="careerDetails">
+            Tell us about yourself or the job.
+        </label>
+
+        <textarea
+            id="careerDetails"
+            placeholder="Example: I am a computer science student applying for a software internship..."
+            rows="5"
+            maxlength="5000"
+        ></textarea>
+
+        <button id="careerAssistantButton" type="submit">
+            Get Career Help
+        </button>
+    </form>
+
+    <p id="careerAssistantMessage" role="status" aria-live="polite"></p>
+
+    
+<div id="careerAssistantResult" aria-live="polite" hidden>
+    <h3>Your Career Advice</h3>
+
+    <div id="careerAssistantAnswer"></div>
+
+    
+
+<div class="career-action-buttons">
+    <button id="copyCareerAnswerButton" type="button">
+        Copy Answer
+    </button>
+
+    <button id="downloadCareerAnswerButton" type="button">
+        Download TXT
+    </button>
+
+    <button id="downloadCareerWordButton" type="button">
+        Download Word (.docx)
+    </button>
+
+    <button id="downloadCareerPdfButton" type="button">
+        Download PDF (.pdf)
+    </button>
+
+    <button id="clearCareerFormButton" type="button">
+        Clear Form
+    </button>
+</div>
+
+
+</div>
+
+</section>
+
+
+
+        <!-- Learning Goals -->
+        <section id="learning-goals">
+            <h2>My Learning Goals</h2>
+
+            <p>Set your goals and track the skills you want to learn.</p>
+
+            <form id="learningGoalForm">
+                <input
+                    type="text"
+                    id="learningGoalTitle"
+                    placeholder="Goal title, e.g. Learn Python"
+                    maxlength="100"
+                    required
+                >
+
+                <textarea
+                    id="learningGoalDescription"
+                    placeholder="Describe what you want to achieve"
+                    maxlength="500"
+                ></textarea>
+
+                <button type="submit">Add Learning Goal</button>
+            </form>
+
+            <p id="learningGoalMessage"></p>
+
+            <h3>My Goals</h3>
+
+            <ul id="learningGoalsList"></ul>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 SkillBridge AI. All rights reserved.</p>
+    </footer>
+
+      
+    <!-- Markdown formatting libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+    <!-- SkillBridge AI JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <!-- Python Assessment Execution Engine -->
+<script src="https://cdn.jsdelivr.net/pyodide/v0.29.0/full/pyodide.js"></script>
+
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+</html>
